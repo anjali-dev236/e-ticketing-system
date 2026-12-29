@@ -7,6 +7,7 @@ Demo logins (change before any real deployment):
     riya.patel@example.com / Customer@123
 """
 import os
+import secrets
 from datetime import datetime, timedelta
 from decimal import Decimal
 
@@ -15,8 +16,6 @@ from .models import Category, Event, TicketType, User, Venue
 from .services.booking_service import create_booking
 
 ADMIN_EMAIL = "admin@eticket.local"
-# Public deployments set ADMIN_PASSWORD so the admin area is not open to everyone
-ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD") or "Admin@123"
 CUSTOMER_PASSWORD = "Customer@123"
 
 
@@ -25,12 +24,24 @@ def _at(days: int, hour: int, minute: int = 0) -> datetime:
     return base + timedelta(days=days)
 
 
+def _admin_password() -> str:
+    """ADMIN_PASSWORD if set; otherwise the demo password locally, or a random one online.
+
+    A public site with no ADMIN_PASSWORD therefore has a locked admin area
+    instead of a well-known password.
+    """
+    configured = os.getenv("ADMIN_PASSWORD")
+    if configured:
+        return configured
+    return secrets.token_urlsafe(32) if os.getenv("FLASK_ENV") == "production" else "Admin@123"
+
+
 def seed_database() -> None:
     if User.query.first():
         return  # already seeded
 
     admin = User(full_name="System Administrator", email=ADMIN_EMAIL, phone="9000000001", role="admin")
-    admin.set_password(ADMIN_PASSWORD)
+    admin.set_password(_admin_password())
     customers = []
     for name, email, phone in [("Riya Patel", "riya.patel@example.com", "9876500001"),
                                ("Kabir Mehta", "kabir.mehta@example.com", "9876500002"),
