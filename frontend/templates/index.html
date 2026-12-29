@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_event_card.html" import event_card %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Book event tickets online, in a few clicks.</h1>
+  <p>Find concerts, conferences, workshops and matches near you. Choose a ticket type, confirm, and get your e-ticket codes instantly.</p>
+  <form class="hero-search" action="{{ url_for('events.list_events') }}" method="get">
+    <input type="search" name="q" placeholder="Search events, venues..." aria-label="Search events">
+    <button class="btn btn-primary">Search</button>
+  </form>
+</section>
+
+<div class="section-head">
+  <h2>Upcoming events</h2>
+  <a href="{{ url_for('events.list_events') }}">View all &rarr;</a>
+</div>
+<div class="grid">
+  {% for e in events %}{{ event_card(e) }}{% else %}<p class="muted">No upcoming events yet.</p>{% endfor %}
+</div>
+
+<section class="steps">
+  <div><span class="step-no">1</span><h4>Browse</h4><p class="muted">Search by keyword, category or city.</p></div>
+  <div><span class="step-no">2</span><h4>Book</h4><p class="muted">Pick ticket types and quantities (up to 10).</p></div>
+  <div><span class="step-no">3</span><h4>Show your e-ticket</h4><p class="muted">Each ticket has a unique code checked at the venue.</p></div>
+</section>
+{% endblock %}

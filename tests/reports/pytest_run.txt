@@ -1,0 +1,39 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Anjali\softwear engineering\online-course-reservation-system\venv\Scripts\python.exe
+rootdir: C:\Users\Anjali\softwear engineering\e-ticketing-system
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0
+collecting ... collected 29 items
+
+tests/test_integration.py::test_it01_register_creates_account_and_logs_in PASSED [  3%]
+tests/test_integration.py::test_it02_duplicate_email_rejected PASSED     [  6%]
+tests/test_integration.py::test_it03_wrong_password_shows_generic_error PASSED [ 10%]
+tests/test_integration.py::test_it04_book_requires_login PASSED          [ 13%]
+tests/test_integration.py::test_it05_customer_books_and_sees_e_ticket PASSED [ 17%]
+tests/test_integration.py::test_it06_other_users_booking_returns_404 PASSED [ 20%]
+tests/test_integration.py::test_it07_customer_cannot_open_admin_pages PASSED [ 24%]
+tests/test_integration.py::test_it08_admin_creates_event_with_ticket_types PASSED [ 27%]
+tests/test_integration.py::test_it09_event_over_venue_capacity_rejected PASSED [ 31%]
+tests/test_integration.py::test_it10_search_filters_by_keyword PASSED    [ 34%]
+tests/test_integration.py::test_it11_admin_check_in_page PASSED          [ 37%]
+tests/test_integration.py::test_it12_csrf_blocks_post_without_token PASSED [ 41%]
+tests/test_integration.py::test_it13_health_api_and_security_headers PASSED [ 44%]
+tests/test_integration.py::test_it14_cancelled_event_cannot_be_edited PASSED [ 48%]
+tests/test_unit.py::test_ut01_valid_registration_has_no_errors PASSED    [ 51%]
+tests/test_unit.py::test_ut02_invalid_email_and_phone_rejected PASSED    [ 55%]
+tests/test_unit.py::test_ut03_weak_password_lists_every_missing_rule PASSED [ 58%]
+tests/test_unit.py::test_ut04_password_mismatch_detected PASSED          [ 62%]
+tests/test_unit.py::test_ut05_quantity_limit_of_ten_enforced PASSED      [ 65%]
+tests/test_unit.py::test_ut06_zero_tickets_rejected PASSED               [ 68%]
+tests/test_unit.py::test_ut07_booking_decrements_inventory_and_issues_tickets PASSED [ 72%]
+tests/test_unit.py::test_ut08_overbooking_rejected_and_nothing_saved PASSED [ 75%]
+tests/test_unit.py::test_ut09_cancelled_event_cannot_be_booked PASSED    [ 79%]
+tests/test_unit.py::test_ut10_started_event_cannot_be_booked PASSED      [ 82%]
+tests/test_unit.py::test_ut11_cancel_booking_releases_tickets PASSED     [ 86%]
+tests/test_unit.py::test_ut12_user_cannot_cancel_someone_elses_booking PASSED [ 89%]
+tests/test_unit.py::test_ut13_check_in_marks_ticket_used_once PASSED     [ 93%]
+tests/test_unit.py::test_ut14_unknown_or_cancelled_ticket_rejected_at_check_in PASSED [ 96%]
+tests/test_unit.py::test_ut15_cancel_event_cancels_all_bookings PASSED   [100%]
+
+============================= 29 passed in 5.59s ==============================

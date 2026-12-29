@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Sign up{% endblock %}
+{% macro field(name, label, type="text", autocomplete="") %}
+  <label class="{{ 'has-error' if errors.get(name) }}">{{ label }}
+    <input type="{{ type }}" name="{{ name }}" value="{{ form.get(name, '') if type != 'password' }}" autocomplete="{{ autocomplete }}" required>
+    {% if errors.get(name) %}<span class="field-error">{{ errors[name] }}</span>{% endif %}
+  </label>
+{% endmacro %}
+{% block content %}
+<div class="auth-box card">
+  <h1>Create an account</h1>
+  <form method="post" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {{ field("full_name", "Full name", autocomplete="name") }}
+    {{ field("email", "Email", "email", "email") }}
+    {{ field("phone", "Mobile number", "tel", "tel") }}
+    {{ field("password", "Password", "password", "new-password") }}
+    {{ field("confirm_password", "Confirm password", "password", "new-password") }}
+    <p class="small muted">At least 8 characters with uppercase, lowercase, a digit and a special character.</p>
+    <button class="btn btn-primary btn-block">Sign up</button>
+  </form>
+  <p class="small">Already registered? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+</div>
+{% endblock %}

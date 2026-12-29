@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_event_card.html" import event_card %}
+{% block title %}Events{% endblock %}
+{% block content %}
+<h1>Upcoming events</h1>
+<form class="filters card" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="Keyword or venue" aria-label="Keyword">
+  <select name="category" aria-label="Category">
+    <option value="">All categories</option>
+    {% for c in categories %}<option value="{{ c.category_id }}" {{ 'selected' if c.category_id == category_id }}>{{ c.name }}</option>{% endfor %}
+  </select>
+  <select name="city" aria-label="City">
+    <option value="">All cities</option>
+    {% for c in cities %}<option {{ 'selected' if c == city }}>{{ c }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-primary">Filter</button>
+  {% if q or city or category_id %}<a class="btn btn-ghost" href="{{ url_for('events.list_events') }}">Clear</a>{% endif %}
+</form>
+<p class="muted small">{{ pagination.total }} event(s) found</p>
+<div class="grid">
+  {% for e in pagination.items %}{{ event_card(e) }}{% else %}<p class="muted">No events match your filters.</p>{% endfor %}
+</div>
+{% if pagination.pages > 1 %}
+<nav class="pager">
+  {% for p in pagination.iter_pages() %}
+    {% if p %}<a class="{{ 'active' if p == pagination.page }}" href="{{ url_for('events.list_events', q=q, city=city, category=category_id, page=p) }}">{{ p }}</a>{% else %}<span>&hellip;</span>{% endif %}
+  {% endfor %}
+</nav>
+{% endif %}
+{% endblock %}

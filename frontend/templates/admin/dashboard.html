@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="section-head">
+  <h1>Admin dashboard</h1>
+  <a class="btn btn-primary" href="{{ url_for('admin.new_event') }}">+ New event</a>
+</div>
+<div class="stats">
+  <div class="stat card"><span>Upcoming events</span><strong>{{ stats.upcoming_events }}</strong><small class="muted">{{ stats.total_events }} in total</small></div>
+  <div class="stat card"><span>Confirmed bookings</span><strong>{{ stats.confirmed_bookings }}</strong><small class="muted">{{ stats.cancelled_bookings }} cancelled</small></div>
+  <div class="stat card"><span>Tickets issued</span><strong>{{ stats.tickets_sold }}</strong><small class="muted">{{ stats.checked_in }} checked in</small></div>
+  <div class="stat card"><span>Booking value</span><strong>{{ stats.booking_value | inr }}</strong><small class="muted">confirmed bookings (no payments)</small></div>
+  <div class="stat card"><span>Customers</span><strong>{{ stats.customers }}</strong><small class="muted"><a href="{{ url_for('admin.users') }}">View users</a></small></div>
+</div>
+<h2>Recent bookings</h2>
+<div class="table-wrap card">
+<table class="data">
+  <thead><tr><th>Reference</th><th>Customer</th><th>Event</th><th>Tickets</th><th>Amount</th><th>Status</th><th>Booked</th></tr></thead>
+  <tbody>
+  {% for b in recent %}
+    <tr>
+      <td><a href="{{ url_for('bookings.ticket', ref=b.booking_ref) }}"><code>{{ b.booking_ref }}</code></a></td>
+      <td>{{ b.user.full_name }}</td><td>{{ b.event.title }}</td><td>{{ b.ticket_count }}</td>
+      <td>{{ b.total_amount | inr }}</td>
+      <td><span class="pill {{ 'pill-teal' if b.status == 'Confirmed' else 'pill-grey' }}">{{ b.status }}</span></td>
+      <td>{{ b.booked_at | dt('%d %b, %I:%M %p') }}</td>
+    </tr>
+  {% else %}<tr><td colspan="7" class="muted">No bookings yet.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

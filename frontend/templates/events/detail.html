@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }}{% endblock %}
+{% block content %}
+<a class="small" href="{{ url_for('events.list_events') }}">&larr; All events</a>
+<div class="detail">
+  <section class="card">
+    <span class="pill pill-teal">{{ event.category.name }}</span>
+    {% if event.status != 'Scheduled' %}<span class="pill pill-grey">{{ event.status }}</span>{% endif %}
+    <h1>{{ event.title }}</h1>
+    <dl class="facts">
+      <dt>When</dt><dd>{{ event.start_datetime | dt('%A, %d %B %Y, %I:%M %p') }} &ndash; {{ event.end_datetime | dt('%I:%M %p') }}</dd>
+      <dt>Where</dt><dd>{{ event.venue.name }}<br><span class="muted">{{ event.venue.address }}, {{ event.venue.city }}</span></dd>
+    </dl>
+    <h3>About this event</h3>
+    <p>{{ event.description }}</p>
+  </section>
+
+  <aside class="card booking-panel">
+    <h2>Tickets</h2>
+    {% if event.is_bookable %}
+    <form method="post" action="{{ url_for('bookings.book', event_id=event.event_id) }}" data-booking-form data-max="{{ max_tickets }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <table class="tiers">
+        <thead><tr><th>Type</th><th>Price</th><th>Qty</th></tr></thead>
+        <tbody>
+        {% for t in event.ticket_types %}
+          <tr>
+            <td>{{ t.name }}<br><span class="muted small">{{ t.available_quantity }} left</span></td>
+            <td>{{ t.price | inr }}</td>
+            <td><input type="number" name="qty_{{ t.ticket_type_id }}" min="0" max="{{ [t.available_quantity, max_tickets] | min }}" value="0" data-price="{{ t.price }}" {{ 'disabled' if t.available_quantity == 0 }} aria-label="Quantity for {{ t.name }}"></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <p class="total">Total: <strong data-total>&#8377;0.00</strong></p>
+      <p class="small muted">Up to {{ max_tickets }} tickets per booking. No online payment is taken in this version.</p>
+      {% if g.user %}
+        <button class="btn btn-primary btn-block" data-confirm="Confirm this booking?">Book now</button>
+      {% else %}
+        <a class="btn btn-primary btn-block" href="{{ url_for('auth.login', next=request.path) }}">Log in to book</a>
+      {% endif %}
+    </form>
+    {% elif event.status != 'Scheduled' %}
+      <p class="muted">This event is {{ event.status | lower }} and not open for booking.</p>
+    {% elif event.tickets_available == 0 %}
+      <p class="muted">All tickets for this event are sold out.</p>
+    {% else %}
+      <p class="muted">Booking has closed for this event.</p>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

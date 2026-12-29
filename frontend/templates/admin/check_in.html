@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Ticket Check-in{% endblock %}
+{% block content %}
+<h1>Ticket check-in</h1>
+<p class="muted">Enter the ticket code shown by the attendee. A valid ticket is marked as used and cannot be used again.</p>
+<form method="post" class="card checkin-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input name="ticket_code" value="{{ code }}" placeholder="e.g. TKAB12CD34EF" autocomplete="off" required aria-label="Ticket code">
+  <button class="btn btn-primary">Verify &amp; check in</button>
+</form>
+{% if ticket %}
+<section class="card checkin-ok">
+  <h2>&#10003; Entry allowed</h2>
+  <dl class="facts">
+    <dt>Ticket</dt><dd><code>{{ ticket.ticket_code }}</code> ({{ ticket.ticket_type.name }})</dd>
+    <dt>Event</dt><dd>{{ ticket.booking.event.title }}</dd>
+    <dt>Holder</dt><dd>{{ ticket.booking.user.full_name }}</dd>
+    <dt>Booking</dt><dd><code>{{ ticket.booking.booking_ref }}</code></dd>
+    <dt>Checked in</dt><dd>{{ ticket.checked_in_at | dt }}</dd>
+  </dl>
+</section>
+{% endif %}
+{% endblock %}

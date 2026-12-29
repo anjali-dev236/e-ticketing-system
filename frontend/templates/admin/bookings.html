@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}All Bookings{% endblock %}
+{% block content %}
+<h1>All bookings</h1>
+<form class="filters card" method="get">
+  <select name="event" aria-label="Event">
+    <option value="">All events</option>
+    {% for e in events %}<option value="{{ e.event_id }}" {{ 'selected' if e.event_id == event_id }}>{{ e.title }}</option>{% endfor %}
+  </select>
+  <select name="status" aria-label="Status">
+    <option value="">All statuses</option>
+    {% for s in ['Confirmed', 'Cancelled'] %}<option {{ 'selected' if s == status }}>{{ s }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-primary">Filter</button>
+</form>
+<p class="muted small">{{ bookings | length }} booking(s)</p>
+<div class="table-wrap card">
+<table class="data">
+  <thead><tr><th>Reference</th><th>Customer</th><th>Event</th><th>Tickets</th><th>Amount</th><th>Status</th><th>Booked</th></tr></thead>
+  <tbody>
+  {% for b in bookings %}
+    <tr>
+      <td><a href="{{ url_for('bookings.ticket', ref=b.booking_ref) }}"><code>{{ b.booking_ref }}</code></a></td>
+      <td>{{ b.user.full_name }}<br><span class="muted small">{{ b.user.email }}</span></td>
+      <td>{{ b.event.title }}</td><td>{{ b.ticket_count }}</td><td>{{ b.total_amount | inr }}</td>
+      <td><span class="pill {{ 'pill-teal' if b.status == 'Confirmed' else 'pill-grey' }}">{{ b.status }}</span></td>
+      <td>{{ b.booked_at | dt('%d %b %Y, %I:%M %p') }}</td>
+    </tr>
+  {% else %}<tr><td colspan="7" class="muted">No bookings match.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

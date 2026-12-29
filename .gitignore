@@ -1,0 +1,18 @@
+# Secrets and local configuration
+.env
+
+# Python
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Local databases
+backend/instance/
+*.db
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db

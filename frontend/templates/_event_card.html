@@ -1,0 +1,21 @@
+{% macro event_card(e) %}
+<article class="card event-card">
+  <div class="event-date">
+    <span class="d">{{ e.start_datetime.strftime('%d') }}</span>
+    <span class="m">{{ e.start_datetime.strftime('%b') }}</span>
+  </div>
+  <div class="event-body">
+    <span class="pill pill-teal">{{ e.category.name }}</span>
+    <h3><a href="{{ url_for('events.detail', event_id=e.event_id) }}">{{ e.title }}</a></h3>
+    <p class="muted">{{ e.venue.name }}, {{ e.venue.city }}<br>{{ e.start_datetime | dt('%a, %d %b %Y &middot; %I:%M %p') | safe }}</p>
+    <div class="event-foot">
+      <span>From <strong>{{ e.min_price | inr }}</strong></span>
+      {% if e.tickets_available > 0 %}
+        <span class="muted small">{{ e.tickets_available }} left</span>
+      {% else %}
+        <span class="pill pill-grey">Sold out</span>
+      {% endif %}
+    </div>
+  </div>
+</article>
+{% endmacro %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<h1>Registered users</h1>
+<div class="table-wrap card">
+<table class="data">
+  <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Bookings</th><th>Joined</th></tr></thead>
+  <tbody>
+  {% for u in users %}
+    <tr>
+      <td>{{ u.full_name }}</td><td>{{ u.email }}</td><td>{{ u.phone }}</td>
+      <td><span class="pill {{ 'pill-navy' if u.is_admin else 'pill-teal' }}">{{ u.role | title }}</span></td>
+      <td>{{ u.bookings.count() }}</td><td>{{ u.created_at | dt('%d %b %Y') }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}
